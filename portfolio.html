@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kintali Nikhilesh — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/portfolio.css" />
+  </head>
+  <body class="portfolio-body">
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+      <a href="#hero" class="logo magnetic-target" data-nav>NK</a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" data-nav>About</a></li>
+          <li><a href="#experience" data-nav>Experience</a></li>
+          <li><a href="#projects" data-nav>Projects</a></li>
+          <li><a href="#skills" data-nav>Skills</a></li>
+          <li><a href="#education" data-nav>Education</a></li>
+          <li><a href="#certifications" data-nav>Certifications</a></li>
+          <li><a href="#activities" data-nav>Activities</a></li>
+          <li><a href="#contact" data-nav>Contact</a></li>
+        </ul>
+        <span class="nav-underline" id="nav-underline" aria-hidden="true"></span>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="btn-logout" class="btn-ghost magnetic-target">Logout</button>
+        <button type="button" class="nav-toggle magnetic-target" id="nav-toggle" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="nav-overlay" id="nav-overlay" hidden>
+      <nav aria-label="Mobile">
+        <a href="#about" data-nav>About</a>
+        <a href="#experience" data-nav>Experience</a>
+        <a href="#projects" data-nav>Projects</a>
+        <a href="#skills" data-nav>Skills</a>
+        <a href="#education" data-nav>Education</a>
+        <a href="#certifications" data-nav>Certifications</a>
+        <a href="#activities" data-nav>Activities</a>
+        <a href="#contact" data-nav>Contact</a>
+      </nav>
+    </div>
+
+    <main>
+      <section class="hero" id="hero">
+        <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
+        <div class="hero-inner">
+          <div class="hero-profile">
+            <div class="hex-frame magnetic-target" id="profile-frame">
+              <img id="profile-img" src="" alt="" width="200" height="200" />
+            </div>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow mono">Signed in as</p>
+            <h1 class="hero-name" id="hero-name"></h1>
+            <p class="hero-title">CS Engineer · Cloud &amp; ML Specialist</p>
+            <p class="hero-meta mono">
+              <span id="hero-email"></span>
+              <span class="dot">·</span>
+              <a href="tel:+919692767306">+91 9692767306</a>
+            </p>
+            <p class="hero-bio">
+              Motivated CS student specializing in Cloud Computing with experience in ML projects, research, and strong
+              foundations in DSA. Building scalable, data-driven systems.
+            </p>
+            <div class="hero-social">
+              <a href="https://www.linkedin.com/" class="icon-link magnetic-target" id="link-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i data-lucide="linkedin"></i>
+              </a>
+              <a href="https://github.com/" class="icon-link magnetic-target" id="link-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i data-lucide="github"></i>
+              </a>
+            </div>
+            <div class="hero-stats" id="hero-stats">
+              <div class="stat"><span class="stat-num" data-target="3">0</span><span class="stat-label">Internships</span></div>
+              <div class="stat"><span class="stat-num" data-target="3">0</span><span class="stat-label">Projects</span></div>
+              <div class="stat"><span class="stat-num" data-target="6">0</span><span class="stat-label">Certifications</span></div>
+              <div class="stat"><span class="stat-num" data-decimals="2" data-target="9.24">0</span><span class="stat-label">CGPA</span></div>
+            </div>
+          </div>
+        </div>
+        <a href="#about" class="scroll-hint magnetic-target" aria-label="Scroll to content">
+          <i data-lucide="chevron-down"></i>
+        </a>
+      </section>
+
+      <section class="section section-about" id="about">
+        <div class="section-head">
+          <span class="section-tag mono">01</span>
+          <h2 class="section-title">About</h2>
+        </div>
+        <div class="about-grid reveal">
+          <p class="about-lead">
+            I work at the intersection of <strong>cloud systems</strong>, <strong>machine learning</strong>, and
+            <strong>reliable engineering</strong> — from ensemble models in production to research-backed forecasting
+            pipelines.
+          </p>
+          <p class="about-text">
+            This portfolio is a curated walkthrough of internships, builds, and credentials — designed as an editorial
+            experience rather than a flat CV.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-exp" id="experience">
+        <div class="section-head">
+          <span class="section-tag mono">02</span>
+          <h2 class="section-title">Where I've Worked</h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card reveal tilt-card" data-tilt>
+            <button type="button" class="timeline-card__header" aria-expanded="false">
+              <span class="badge-initial">SR</span>
+              <div>
+                <h3>Samsung R&amp;D Bangalore</h3>
+                <p class="mono role">Project Intern · Apr 2025 – Aug 2025</p>
+              </div>
+              <i data-lucide="plus" class="tl-icon"></i>
+            </button>
+            <div class="timeline-card__body">
+              <ul>
+                <li>Real-time DDoS attack detection system</li>
+                <li>Ensemble ML (Random Forest + XGBoost), voting-based hybrid model</li>
+                <li>Deployed via FastAPI + ONNX for low-latency live predictions</li>
+                <li>Dataset: Custom network traffic + CICD2019</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-card reveal tilt-card" data-tilt>
+            <button type="button" class="timeline-card__header" aria-expanded="false">
+              <span class="badge-initial">IA</span>
+              <div>
+                <h3>ION Aerospace India</h3>
+                <p class="mono role">Software Developer Intern · Jul 2025 – Aug 2025</p>
+              </div>
+              <i data-lucide="plus" class="tl-icon"></i>
+            </button>
+            <div class="timeline-card__body">
+              <ul>
+                <li>Drone navigation and control systems</li>
+                <li>Optimized flight algorithms, improved simulation reliability</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-projects" id="projects">
+        <div class="section-head">
+          <span class="section-tag mono">03</span>
+          <h2 class="section-title">Things I've Built</h2>
+        </div>
+        <div class="bento">
+          <article class="bento-card bento-span-2 reveal tilt-card" data-tilt data-pattern="circuit">
+            <div class="bento-card__inner">
+              <div class="bento-front">
+                <h3>DDoS Attack Detection using ML</h3>
+                <p class="mono year">2025</p>
+                <div class="tags">
+                  <span class="tag">ML</span><span class="tag">ONNX</span><span class="tag">FastAPI</span><span class="tag">XGBoost</span><span class="tag">Random Forest</span>
+                </div>
+                <p class="one-liner">Real-time network attack classifier with low-latency ONNX deployment.</p>
+              </div>
+              <div class="bento-back">
+                <p>
+                  End-to-end pipeline emphasizing inference speed: ensemble models exported to ONNX and served through
+                  FastAPI for responsive, production-style scoring on live traffic characteristics.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="bento-card bento-span-1 reveal tilt-card" data-tilt data-pattern="wave">
+            <div class="bento-card__inner">
+              <div class="bento-front">
+                <h3>MindScan</h3>
+                <p class="mono year">2026</p>
+                <div class="tags">
+                  <span class="tag">Python</span><span class="tag">React</span><span class="tag">MLP</span><span class="tag">PostgreSQL</span>
+                </div>
+                <p class="one-liner">Multimodal depression detection — text, voice, and micro-expressions.</p>
+              </div>
+              <div class="bento-back">
+                <p>
+                  Analyzes text sentiment, vocal prosody, and facial micro-expressions. 97.2% MLP accuracy. Generates
+                  clinical PDF reports.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="bento-card bento-span-2 reveal tilt-card" data-tilt data-pattern="grid">
+            <div class="bento-card__inner">
+              <div class="bento-front">
+                <span class="badge-published">Published</span>
+                <h3>Energy Consumption Forecasting</h3>
+                <p class="mono year">2025</p>
+                <div class="tags">
+                  <span class="tag">ML</span><span class="tag">PySpark</span><span class="tag">Grafana</span><span class="tag">LSTM</span><span class="tag">XGBoost</span>
+                </div>
+                <p class="one-liner">Smart-home energy forecasting with dashboards and research outcomes.</p>
+              </div>
+              <div class="bento-back">
+                <p>
+                  Random Forest: 76.48% accuracy, MAE 0.4319 kWh. Grafana dashboards for operational visibility. Research
+                  paper published.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-skills" id="skills">
+        <div class="section-head">
+          <span class="section-tag mono">04</span>
+          <h2 class="section-title">My Arsenal</h2>
+        </div>
+        <div class="skills-wrap reveal">
+          <div class="skill-tabs mono" role="tablist" aria-label="Skill categories">
+            <button type="button" class="skill-tab is-active" role="tab" aria-selected="true" data-cat="lang">Languages &amp; Dev</button>
+            <button type="button" class="skill-tab" role="tab" aria-selected="false" data-cat="ml">Data &amp; ML</button>
+            <button type="button" class="skill-tab" role="tab" aria-selected="false" data-cat="db">Databases</button>
+            <button type="button" class="skill-tab" role="tab" aria-selected="false" data-cat="plat">Platforms</button>
+          </div>
+          <div class="skill-pills" id="skill-pills"></div>
+        </div>
+      </section>
+
+      <section class="section section-edu" id="education">
+        <div class="section-head">
+          <span class="section-tag mono">05</span>
+          <h2 class="section-title">Academic Journey</h2>
+        </div>
+        <div class="edu-stack">
+          <article class="edu-card reveal edu-card--featured">
+            <span class="cgpa-badge mono">CGPA 9.24</span>
+            <h3>B.Tech CSE w/s Cloud Computing</h3>
+            <p class="inst">SRM Institute of Science &amp; Technology, Kattankulathur</p>
+            <p class="mono meta">Expected May 2027 · Current 5th Sem</p>
+          </article>
+          <article class="edu-card reveal">
+            <h3>Higher Secondary (12th)</h3>
+            <p class="inst">SAI International School, Bhubaneswar</p>
+            <p class="mono meta">2023 · 77.2%</p>
+          </article>
+          <article class="edu-card reveal">
+            <h3>Secondary (10th)</h3>
+            <p class="inst">SAI International School, Bhubaneswar</p>
+            <p class="mono meta">2021 · 90.6%</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-certs" id="certifications">
+        <div class="section-head">
+          <span class="section-tag mono">06</span>
+          <h2 class="section-title">Credentials</h2>
+        </div>
+        <div class="cert-carousel-wrap reveal">
+          <div class="cert-carousel" id="cert-carousel">
+            <article class="cert-card magnetic-target">
+              <span class="cert-badge mono">SN</span>
+              <h3>Certified System Administrator</h3>
+              <p class="mono issuer">ServiceNow · 2025</p>
+            </article>
+            <article class="cert-card magnetic-target">
+              <span class="cert-badge mono">AWS</span>
+              <h3>Data Engineering on AWS</h3>
+              <p class="mono issuer">Amazon Web Services · 2025</p>
+            </article>
+            <article class="cert-card magnetic-target">
+              <span class="cert-badge mono">AA</span>
+              <h3>AWS Academy Cloud Architecting</h3>
+              <p class="mono issuer">AWS Academy Graduate · 2025</p>
+            </article>
+            <article class="cert-card magnetic-target">
+              <span class="cert-badge mono">G</span>
+              <h3>Google AIML AICTE Virtual Internship</h3>
+              <p class="mono issuer">Google · 2025</p>
+            </article>
+            <article class="cert-card magnetic-target">
+              <span class="cert-badge mono">N</span>
+              <h3>DBMS &amp; Cloud Computing</h3>
+              <p class="mono issuer">NPTEL · 2025</p>
+            </article>
+            <article class="cert-card magnetic-target">
+              <span class="cert-badge mono">O</span>
+              <h3>Oracle Certified Foundations Associate</h3>
+              <p class="mono issuer">Oracle · 2024</p>
+            </article>
+          </div>
+          <div class="cert-dots" id="cert-dots" role="tablist" aria-label="Certificate slides"></div>
+        </div>
+      </section>
+
+      <section class="section section-act" id="activities">
+        <div class="section-head">
+          <span class="section-tag mono">07</span>
+          <h2 class="section-title">Hackathons &amp; Clubs</h2>
+        </div>
+        <div class="act-grid">
+          <article class="act-card reveal shimmer tilt-card" data-tilt>
+            <i data-lucide="trophy" class="act-icon"></i>
+            <h3>SharpAlthon — Sharpsys (2025)</h3>
+            <p class="mono">Round 2</p>
+            <p class="act-sum">AI-Driven CRM for Smart Lead Management</p>
+            <button type="button" class="act-toggle mono">Details</button>
+            <div class="act-details">
+              <p>Lead scoring, sales automation, segmentation, performance dashboards.</p>
+            </div>
+          </article>
+          <article class="act-card reveal shimmer tilt-card" data-tilt>
+            <i data-lucide="award" class="act-icon"></i>
+            <h3>DAYZERO — CodeNex (2025)</h3>
+            <p class="mono">Participation</p>
+            <p class="act-sum">Password Strength Analyzer using AI/ML</p>
+            <button type="button" class="act-toggle mono">Details</button>
+            <div class="act-details">
+              <p>ML-based real-time strength prediction with explainable AI feedback.</p>
+            </div>
+          </article>
+          <article class="act-card reveal tilt-card" data-tilt>
+            <i data-lucide="users" class="act-icon"></i>
+            <h3>Alexa Developers Club SRM</h3>
+            <p class="mono">2024 – 2025 · Member</p>
+            <p class="act-sum">Visual content, UI mockups, motion graphics for events</p>
+            <button type="button" class="act-toggle mono">Details</button>
+            <div class="act-details">
+              <p>Collaborated on voice-based solution storytelling and event creative.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-contact" id="contact">
+        <div class="section-head">
+          <span class="section-tag mono">08</span>
+          <h2 class="section-title">Let's Connect</h2>
+        </div>
+        <div class="contact-grid reveal">
+          <div class="contact-copy">
+            <p>Open to internships, research collaborations, and exciting projects.</p>
+            <p class="mono">
+              <a href="mailto:kintalinikhilesh@gmail.com">kintalinikhilesh@gmail.com</a><br />
+              <a href="tel:+919692767306">+91 9692767306</a>
+            </p>
+            <div class="hero-social">
+              <a href="https://www.linkedin.com/" class="icon-link magnetic-target" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+              <a href="https://github.com/" class="icon-link magnetic-target" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-lucide="github"></i></a>
+            </div>
+          </div>
+          <form class="contact-form" id="contact-form" onsubmit="return false;">
+            <label class="mono">Name<input type="text" name="name" autocomplete="name" placeholder="Your name" /></label>
+            <label class="mono">Email<input type="email" name="email" autocomplete="email" placeholder="you@email.com" /></label>
+            <label class="mono">Message<textarea name="message" rows="4" placeholder="Say hello"></textarea></label>
+            <button type="submit" class="btn-submit magnetic-target">Send (UI only)</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer mono">
+      <span>© Kintali Nikhilesh</span>
+      <span class="footer-sep">·</span>
+      <span>Cloud · ML · Systems</span>
+    </footer>
+
+    <script type="module" src="/src/portfolio.js"></script>
+  </body>
+</html>

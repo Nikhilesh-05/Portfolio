@@ -1,0 +1,213 @@
+:root {
+  --gold: #c9a84c;
+  --gold-mid: #e8c84a;
+  --gold-bright: #ffd700;
+  --copper: #b87333;
+  --crimson: #8b0000;
+  --void: #0a0a0a;
+  --lit: #1c1f24;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+.login-body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--void);
+  color: #e8e4dc;
+  overflow-x: hidden;
+}
+
+.room {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8vh 1.25rem 3rem;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(201, 168, 76, 0.06), transparent 55%), var(--void);
+  transition: box-shadow 1.2s ease;
+}
+
+.room--lit {
+  box-shadow:
+    inset 0 0 120px rgba(255, 215, 0, 0.08),
+    inset 0 -80px 140px rgba(184, 115, 51, 0.06);
+}
+
+.room--lit::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 45% at 50% 18%, rgba(255, 215, 0, 0.14), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 50% 22%, rgba(232, 200, 74, 0.08), transparent 55%);
+  z-index: 0;
+  animation: roomBloom 1.4s ease forwards;
+}
+
+@keyframes roomBloom {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.room-hint {
+  position: relative;
+  z-index: 2;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 228, 220, 0.38);
+  margin: 0 0 1.5rem;
+}
+
+.lamp-stage {
+  position: relative;
+  z-index: 2;
+  width: min(340px, 88vw);
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.65));
+}
+
+.lamp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cord-knob {
+  cursor: grab;
+  touch-action: none;
+}
+
+.cord-knob:active {
+  cursor: grabbing;
+}
+
+.cord-knob--locked {
+  cursor: default;
+  pointer-events: none;
+}
+
+.login-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.login-particles--on {
+  opacity: 1;
+}
+
+.login-dust-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.welcome-panel {
+  position: relative;
+  z-index: 2;
+  margin-top: 2.25rem;
+  text-align: center;
+  max-width: 28rem;
+}
+
+.welcome-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  letter-spacing: 0.02em;
+  margin: 0 0 0.5rem;
+  color: var(--gold-mid);
+  text-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+}
+
+.welcome-title .char {
+  display: inline-block;
+}
+
+.welcome-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  color: rgba(232, 228, 220, 0.55);
+  margin: 0 0 1.75rem;
+}
+
+.btn-google-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: rgba(10, 10, 10, 0.5);
+  color: var(--gold-mid);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(184, 115, 51, 0.25),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn-google-gold:hover:not(:disabled) {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow:
+    0 0 24px rgba(255, 215, 0, 0.18),
+    0 14px 48px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-google-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-google-gold__icon .google-mark path {
+  fill: currentColor;
+}
+
+.auth-error {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #f0c0c0;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.auth-error code {
+  color: var(--gold-mid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room--lit::before {
+    animation: none;
+    opacity: 1;
+  }
+}
